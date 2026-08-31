@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJI Matrice 4T — costo de traerlo a Argentina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1216;
+  --panel:#161C23;
+  --panel-2:#1D242C;
+  --line:#2A333D;
+  --ink:#E6EAEE;
+  --muted:#8B959F;
+  --cold:#3355A8;
+  --mid:#C4436B;
+  --hot:#F0A339;
+  --good:#4FB286;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+
+/* ---- cabecera ---- */
+header{padding:56px 0 40px;position:relative}
+.thermal{
+  height:5px;width:100%;
+  background:linear-gradient(90deg,#101A3A 0%,var(--cold) 22%,var(--mid) 55%,var(--hot) 82%,#FFE9B8 100%);
+}
+h1{
+  font-family:'Archivo',sans-serif;
+  font-weight:800;
+  font-size:clamp(2rem,6.5vw,3.5rem);
+  line-height:1.02;
+  letter-spacing:-.03em;
+  margin:0 0 14px;
+}
+h1 span{display:block;color:var(--muted);font-weight:500;font-size:.42em;letter-spacing:-.01em;margin-top:12px}
+.meta{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+.meta b{color:var(--ink);font-weight:600}
+
+/* ---- veredicto ---- */
+.verdict{
+  display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  margin:0 0 12px;
+}
+.route{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:20px 18px;
+  position:relative;
+}
+.route.best{border-color:var(--hot);background:var(--panel-2)}
+.route .tag{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:10px}
+.route.best .tag{color:var(--hot)}
+.route .num{
+  font-family:'Archivo',sans-serif;font-weight:800;
+  font-size:1.85rem;letter-spacing:-.03em;line-height:1;
+}
+.route .sub{font-size:.8rem;color:var(--muted);margin-top:8px}
+.route.dead .num{color:var(--muted);font-size:1.3rem}
+
+h2{
+  font-family:'Archivo',sans-serif;font-weight:600;
+  font-size:1.35rem;letter-spacing:-.02em;
+  margin:56px 0 6px;padding-top:22px;
+  border-top:1px solid var(--line);
+}
+h2 + p.lead{color:var(--muted);font-size:.9rem;margin:0 0 20px;max-width:62ch}
+
+/* ---- tablas ---- */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th{
+  text-align:left;font-weight:600;color:var(--muted);
+  font-size:.78rem;padding:0 12px 10px 0;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:13px 12px 13px 0;border-bottom:1px solid rgba(42,51,61,.55);vertical-align:top}
+td.n,th.n{text-align:right;padding-right:0;white-space:nowrap}
+tr.total td{border-top:1px solid var(--line);border-bottom:none;font-weight:600;padding-top:16px}
+tr.total td.n{color:var(--hot);font-family:'Archivo',sans-serif;font-size:1.05rem}
+tr.sum td{background:rgba(51,85,168,.10);font-weight:500}
+.dim{color:var(--muted)}
+.pill{
+  display:inline-block;font-size:.7rem;font-weight:600;
+  padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);
+}
+.pill.ar{border-color:rgba(196,67,107,.5);color:#E88AA6}
+.pill.us{border-color:rgba(51,85,168,.6);color:#8FAAE8}
+.pill.eu{border-color:rgba(240,163,57,.45);color:var(--hot)}
+a{color:#8FAAE8;text-decoration:none;border-bottom:1px solid rgba(143,170,232,.3)}
+a:hover{border-bottom-color:#8FAAE8}
+a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+
+/* ---- notas ---- */
+.note{
+  background:var(--panel);border-left:3px solid var(--cold);
+  padding:16px 18px;margin:22px 0;font-size:.88rem;border-radius:0 4px 4px 0;
+}
+.note.warn{border-left-color:var(--hot)}
+.note.stop{border-left-color:var(--mid)}
+.note h3{margin:0 0 8px;font-size:.95rem;font-family:'Archivo',sans-serif;font-weight:600}
+.note p{margin:0 0 10px}
+.note p:last-child{margin-bottom:0}
+
+ul{padding-left:18px;font-size:.9rem}
+li{margin-bottom:9px}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+
+@media(max-width:620px){
+  header{padding:36px 0 28px}
+  .route .num{font-size:1.6rem}
+  table{font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<div class="thermal"></div>
+<div class="wrap">
+
+<header>
+  <h1>DJI Matrice 4T
+    <span>Cuánto cuesta realmente ponerlo en Paraná, Entre Ríos</span>
+  </h1>
+  <div class="meta">
+    Datos al <b>30 de agosto de 2026</b> · Dólar oficial venta <b>$1.535</b> · Blue <b>$1.555</b> · Tarjeta <b>$1.995,50</b><br>
+    Todos los valores en USD salvo donde se aclare. Convertí al tipo de cambio que vayas a usar realmente.
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="route best">
+    <div class="tag">Más barato</div>
+    <div class="num">USD 10.549</div>
+    <div class="sub">Traerlo vos en avión, declarado en Aduana. Sin contar el pasaje.</div>
+  </div>
+  <div class="route">
+    <div class="tag">Despacho formal</div>
+    <div class="num">USD 14.464</div>
+    <div class="sub">Importación propia con despachante. Baja a ~12.131 si recuperás IVA como responsable inscripto.</div>
+  </div>
+  <div class="route">
+    <div class="tag">Comprarlo acá</div>
+    <div class="num">USD 16.601</div>
+    <div class="sub">The Rock Store, efectivo. Sin trámites, con garantía, entrega a domicilio.</div>
+  </div>
+  <div class="route dead">
+    <div class="tag">Courier / puerta a puerta</div>
+    <div class="num">No aplica</div>
+    <div class="sub">El tope es USD 3.000 por envío. Un M4T lo triplica.</div>
+  </div>
+</div>
+
+<h2>1. Dónde comprarlo y a cuánto</h2>
+<p class="lead">Los precios de EE.UU. son de dealers autorizados DJI Enterprise. Los argentinos ya incluyen impuestos y son precio final en góndola.</p>
+
+<div class="tscroll">
+<table>
+  <thead>
+    <tr>
+      <th>Vendedor</th>
+      <th>Origen</th>
+      <th class="n">Precio</th>
+      <th>Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://www.dronenerds.com/products/dji-matrice-4t-thermal-enterprise-drone">Drone Nerds</a></td>
+      <td><span class="pill us">EE.UU.</span></td>
+      <td class="n">USD 7.199</td>
+      <td class="dim">Kit completo. El precio de referencia más bajo entre dealers nuevos.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.dslrpros.com/collections/shop-dji-matrice-4-series">DSLRPros</a></td>
+      <td><span class="pill us">EE.UU.</span></td>
+      <td class="n">~USD 7.100–7.399</td>
+      <td class="dim">DJI Enterprise Gold Partner. Precio por cotización.</td>
+    </tr>
+    <tr>
+      <td><a href="https://talosdrones.com/products/dji-matrice-4t-drone">Talos Drones</a></td>
+      <td><span class="pill us">EE.UU.</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Dealer autorizado. Envío gratis dentro de EE.UU.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.thefuture3d.com/equipment-for-sale/dji-matrice-4t-thermal/">The Future 3D (usado)</a></td>
+      <td><span class="pill us">EE.UU.</span></td>
+      <td class="n">USD 6.399</td>
+      <td class="dim">22 horas de vuelo, kit original completo + 1 batería. Sin garantía de dealer.</td>
+    </tr>
+    <tr>
+      <td><a href="https://al-top.com/producto/dji-matrice-4t/">Al-Top Topografía</a></td>
+      <td><span class="pill eu">España</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Alternativa si EE.UU. se complica. Suele salir más caro que un dealer norteamericano.</td>
+    </tr>
+    <tr>
+      <td><a href="https://therockstore.com.ar/dji-matrice-4t-drone/">The Rock Store</a></td>
+      <td><span class="pill ar">Argentina</span></td>
+      <td class="n">USD 16.601</td>
+      <td class="dim">Efectivo en oficinas. Por transferencia: ARS 27.720.899. Con tarjeta 1 pago: ARS 30.492.989. Llega en ~24 días hábiles.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.sumadrones.com/dji-matrice-4t">Suma Drones</a></td>
+      <td><span class="pill ar">Argentina</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Vende a organismos públicos y empresas. Envíos a todas las provincias.</td>
+    </tr>
+    <tr>
+      <td><a href="https://djistore.com.ar/productos/dji-matrice-4-t/">DJI Store Argentina</a></td>
+      <td><span class="pill ar">Argentina</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Tienda oficial local.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.runco.com.ar/productos/dji-matrice-4-series/">Runco</a></td>
+      <td><span class="pill ar">Argentina</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Distribuidor de la serie Matrice 4 completa.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.agro.tododrones.com.ar/productos/drone-dji-matrice-4t/">TodoDrones</a></td>
+      <td><span class="pill ar">Argentina</span></td>
+      <td class="n">Cotizar</td>
+      <td class="dim">Enfoque agro.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note warn">
+  <h3>Pedí tres cotizaciones antes de decidir</h3>
+  <p>Los locales argentinos que dicen "cotizar" pueden estar por debajo de los USD 16.601 de The Rock Store, sobre todo pagando en efectivo o por transferencia. Un solo precio de góndola no es el mercado. Con tres cotizaciones en mano recién ahí sabés si conviene importar.</p>
+</div>
+
+<h2>2. Despacho formal: el desglose impositivo</h2>
+<p class="lead">Los drones se clasifican bajo NCM 8806.10.00. Todos los tributos se calculan sobre el valor CIF (producto + flete + seguro), no sobre el precio de lista.</p>
+
+<div class="tscroll">
+<table>
+  <thead>
+    <tr>
+      <th>Concepto</th>
+      <th>Base y alícuota</th>
+      <th class="n">USD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Valor FOB</td><td class="dim">Drone Nerds</td><td class="n">7.199,00</td></tr>
+    <tr><td>Flete aéreo</td><td class="dim">Caja 7,4 kg · 53×39×26 cm · estimado</td><td class="n">400,00</td></tr>
+    <tr><td>Seguro</td><td class="dim">1,5% s/ FOB + flete</td><td class="n">114,00</td></tr>
+    <tr class="sum"><td>Valor CIF</td><td class="dim">Base de cálculo de todo lo que sigue</td><td class="n">7.713,00</td></tr>
+
+    <tr><td>Derecho de importación</td><td class="dim">14% s/ CIF</td><td class="n">1.079,82</td></tr>
+    <tr><td>Tasa de estadística</td><td class="dim">3% s/ CIF, con tope de USD 180 en operaciones bajo USD 10.000</td><td class="n">180,00</td></tr>
+    <tr class="sum"><td>Base imponible de IVA</td><td class="dim">CIF + derecho + estadística</td><td class="n">8.972,82</td></tr>
+
+    <tr><td>IVA</td><td class="dim">21%</td><td class="n">1.884,29</td></tr>
+    <tr><td>IVA adicional</td><td class="dim">20% · recuperable como crédito fiscal si sos responsable inscripto</td><td class="n">1.794,56</td></tr>
+    <tr><td>Percepción de Ganancias</td><td class="dim">6% · también recuperable (RG 2281)</td><td class="n">538,37</td></tr>
+    <tr><td>Ingresos Brutos</td><td class="dim">~2,5% · varía según provincia</td><td class="n">224,32</td></tr>
+
+    <tr><td>Despachante de aduana</td><td class="dim">Honorarios estimados</td><td class="n">450,00</td></tr>
+    <tr><td>Inscripción en el Registro de Importadores</td><td class="dim">Pago único, USD 200–400</td><td class="n">300,00</td></tr>
+    <tr><td>Terminal, depósito y gastos operativos</td><td class="dim">Estimado</td><td class="n">300,00</td></tr>
+
+    <tr class="total"><td>Total desembolsado</td><td class="dim">Lo que sale de tu bolsillo</td><td class="n">14.464,18</td></tr>
+    <tr class="total"><td>Costo neto real</td><td class="dim">Descontando IVA adicional y Ganancias si los recuperás</td><td class="n">12.131,25</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+  <h3>Sobre el NCM</h3>
+  <p>La posición 8806.10.00 es la que figura en los simuladores comerciales para drones, con 14% de derecho. La partida 88.06 tiene varias aperturas según peso y tipo de aeronave, así que <b>validá la clasificación exacta con tu despachante antes de comprar</b>: un cambio de posición te mueve el arancel y con eso toda la cuenta.</p>
+  <p>Dato importante: la mercadería originaria del Mercosur paga 0% de derecho de importación con certificado de origen. No aplica acá porque el equipo viene de China vía EE.UU., pero explica por qué un dealer brasileño podría ser una alternativa si conseguís uno con stock.</p>
+</div>
+
+<h2>3. Traerlo vos en el equipaje</h2>
+<p class="lead">Es la vía más barata, y también la que tiene más letra chica.</p>
+
+<div class="tscroll">
+<table>
+  <thead>
+    <tr><th>Concepto</th><th>Detalle</th><th class="n">USD</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Valor del equipo</td><td class="dim">Factura de compra en EE.UU.</td><td class="n">7.199,00</td></tr>
+    <tr><td>Franquicia de equipaje</td><td class="dim">USD 500 por adulto, vía aérea o marítima</td><td class="n">−500,00</td></tr>
+    <tr class="sum"><td>Excedente gravado</td><td class="dim"></td><td class="n">6.699,00</td></tr>
+    <tr><td>Arancel único</td><td class="dim">50% sobre el excedente</td><td class="n">3.349,50</td></tr>
+    <tr class="total"><td>Total, sin pasaje</td><td class="dim">Pasaje ida y vuelta a EE.UU.: sumale USD 900–1.200</td><td class="n">10.548,50</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note stop">
+  <h3>El riesgo concreto de esta vía</h3>
+  <p>El régimen de equipaje cubre bienes <b>sin fines comerciales</b> y la franquicia es mensual, individual y no acumulable. Un drone enterprise de USD 7.200 es exactamente el perfil que un inspector puede reclasificar como mercadería comercial y derivar a despacho formal — y ahí perdés la ventaja, pagás el régimen general igual y encima ya estás en Ezeiza con el equipo.</p>
+  <p>Si igual vas por acá: declaralo. Ocultarlo no es "ahorrarse el 50%", es contrabando, y en un equipo de este valor el decomiso es una posibilidad real. Si viajás con tu pareja, la franquicia del grupo familiar sube a USD 1.000 y el total baja a USD 10.298.</p>
+  <p>Y al revés, cuando salgas del país: si llevás equipos caros propios, hacé la declaración previa ante ARCA antes de viajar para que quede registrado que ya eran tuyos.</p>
+</div>
+
+<h2>4. Por qué el courier no sirve</h2>
+<p class="lead">El régimen cambió en julio de 2026 y quedó más simple, pero el techo sigue muy por debajo de lo que necesitás.</p>
+<ul>
+  <li>El <b>Decreto 604/2026</b> unificó las condiciones de Correo Argentino y couriers privados: franquicia de USD 400 por envío, con 5 envíos por año calendario.</li>
+  <li>La <b>RG 5884/2026 de ARCA</b> reglamentó el puerta a puerta y habilitó el pago anticipado de tributos al momento de la compra.</li>
+  <li>Se eliminó la tarifa plana del 50% sobre el excedente; ahora tributa por el régimen general.</li>
+  <li><b>El tope es de USD 3.000 y 50 kg por envío.</b> Todo lo que lo supere se deriva automáticamente a despacho formal, con despachante e inscripción como importador.</li>
+</ul>
+<p style="font-size:.9rem;color:var(--muted)">No intentes fraccionar el envío para esquivar el tope: ARCA objeta el fraccionamiento cuando detecta el patrón, y de todos modos un drone no se puede partir en dos paquetes.</p>
+
+<h2>5. Antes de gastar un peso</h2>
+
+<div class="note warn">
+  <h3>Habilitación para volar</h3>
+  <p>La <b>Resolución 550/2025 de ANAC</b> flexibilizó fuerte el régimen: se eliminó la licencia para drones de menos de 25 kg y en zonas rurales la operación quedó libre. El M4T pesa 1.219 g, así que entra cómodo. Aun así siguen prohibidas las zonas de no vuelo (radios de aeropuertos, espacios restringidos), volar sobre aglomeraciones y operar cerca de incendios u operativos policiales. Los Parques Nacionales requieren autorización previa.</p>
+</div>
+
+<div class="note stop">
+  <h3>El uso que le querés dar</h3>
+  <p>Usar drones para localizar o seguir animales de caza está expresamente prohibido en muchos países. En Argentina la caza se regula por provincia; en Entre Ríos la autoridad es la Dirección de Recursos Naturales. No encontré una norma provincial específica sobre drones, lo que no significa que esté permitido: significa que hay que preguntarlo. <b>Averigualo antes de comprometer USD 10.000</b>, no después.</p>
+</div>
+
+<footer>
+  Fuentes: precios verificados en los sitios de los vendedores el 30/08/2026. Régimen tributario según Decreto 604/2026, RG 5884/2026 y RG 5883/2026 de ARCA, y el régimen de equipaje de ARCA. Flete, seguro, honorarios de despachante y gastos operativos son estimaciones y pueden variar bastante.<br><br>
+  Este cuadro es una referencia para decidir, no una liquidación aduanera. El número final lo fija tu despachante con la clasificación NCM confirmada y el flete real cotizado.
+</footer>
+
+</div>
+</body>
+</html>
